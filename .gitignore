@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+data/
+models/
+*.db
+*.db-wal
+*.db-shm
+查重结果.csv

@@ -1,0 +1,17 @@
+services:
+  dedup:
+    build: .
+    container_name: product-dedup
+    ports:
+      - "8765:8765"
+    environment:
+      # 上线前务必改成强随机串；组员在网页里首次调用时会提示输入
+      DEDUP_API_KEY: "change-me-to-a-long-random-string"
+      DEDUP_MODEL: "dinov2-base"        # 精度优先；机器弱可改 dinov2-small
+      DEDUP_THRESH_HIGH: "0.90"
+      DEDUP_THRESH_SUSPECT: "0.78"
+      DEDUP_THRESH_REVIEW: "0.62"
+    volumes:
+      - ./data:/srv/dedup/data          # 产品库与图片，定期备份这个目录
+      - ./models:/srv/dedup/models      # 语义模型缓存
+    restart: unless-stopped
